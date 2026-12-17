@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101820;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.game-container {
+    padding: 20px;
+}
+
+h1 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.score-board {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #00ff99;
+}
+
+.game-area {
+    width: 350px;
+    height: 500px;
+    background: #333;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border-left: 6px solid white;
+    border-right: 6px solid white;
+}
+
+.game-area::before {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 100%;
+    left: 50%;
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0px,
+        white 40px,
+        transparent 40px,
+        transparent 80px
+    );
+    transform: translateX(-50%);
+}
+
+.player-car {
+    width: 45px;
+    height: 80px;
+    background: #ff1744;
+    border-radius: 10px;
+    position: absolute;
+    bottom: 20px;
+    left: 145px;
+    z-index: 2;
+    box-shadow: 0 0 15px red;
+}
+
+.game-message {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    z-index: 5;
+}
+
+.game-message h2 {
+    color: #00e5ff;
+}
+
+button {
+    padding: 12px 25px;
+    background: #00e5ff;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00ff99;
+}
+
+p {
+    margin-top: 15px;
+    color: #ccc;
+}
+
+.enemy-car {
+    width: 45px;
+    height: 80px;
+    background: #2196f3;
+    border-radius: 10px;
+    position: absolute;
+    z-index: 2;
+    box-shadow: 0 0 12px #2196f3;
+}
+/* Better Car Design */
+
+.player-car,
+.enemy-car {
+    border: 2px solid white;
+    border-radius: 12px;
+    position: absolute;
+}
+
+.player-car {
+    background: linear-gradient(
+        90deg,
+        #d50032,
+        #ff1744,
+        #d50032
+    );
+}
+
+.enemy-car {
+    background: linear-gradient(
+        90deg,
+        #1565c0,
+        #42a5f5,
+        #1565c0
+    );
+}
+
+/* Car Windows */
+
+.player-car::before,
+.enemy-car::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 8px;
+    width: 25px;
+    height: 22px;
+    background: #b3e5fc;
+    border-radius: 5px;
+}
+
+/* Car Rear Window */
+
+.player-car::after,
+.enemy-car::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 8px;
+    width: 25px;
+    height: 12px;
+    background: #b3e5fc;
+    border-radius: 4px;
+}
+.mobile-controls {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.mobile-controls button {
+    width: 120px;
+    font-size: 16px;
+    padding: 15px;
+    background: #00e5ff;
+    border-radius: 12px;
+}
+.high-score-board {
+    color: gold;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 12px;
+}
